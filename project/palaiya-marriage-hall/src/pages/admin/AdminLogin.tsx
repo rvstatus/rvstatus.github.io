@@ -19,6 +19,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useNavigate } from "react-router-dom";
 import { notifyAdminAuthChanged } from "../../App";
+import { API_END_POINTS, WEB_END_POINTS } from "../../config/appURLConfig";
 
 const AdminLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -98,7 +99,7 @@ const AdminLogin: React.FC = () => {
     try {
       setIsSubmitting(true);
 
-      const response = await fetch("http://localhost:5000/api/admin/login", {
+      const response = await fetch(API_END_POINTS.adminLogin, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -120,7 +121,7 @@ const AdminLogin: React.FC = () => {
       localStorage.setItem("admin", JSON.stringify(result.admin));
       // login time notify admin login
       notifyAdminAuthChanged();
-      navigate("/admin/dashboard");
+      navigate(WEB_END_POINTS.adminDashboard);
     } catch (error) {
       console.error("Admin login error:", error);
 

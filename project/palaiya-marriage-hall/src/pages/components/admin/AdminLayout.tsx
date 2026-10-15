@@ -22,6 +22,7 @@ import HomeIcon from "@mui/icons-material/Home";
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { notifyAdminAuthChanged } from "../../../App";
+import { WEB_END_POINTS } from "../../../config/appURLConfig";
 
 const drawerWidth = 240;
 
@@ -39,7 +40,7 @@ const AdminLayout: React.FC = () => {
     localStorage.removeItem("admin");
     // logout time notify admin are logout
     notifyAdminAuthChanged();
-    navigate("/admin/login", { replace: true });
+    navigate(WEB_END_POINTS.adminLogin, { replace: true });
   };
 
   // Handle mobile drawer open and close
@@ -105,14 +106,16 @@ const AdminLayout: React.FC = () => {
       <List sx={{ px: 1, mt: 1 }}>
         {/* Dashboard */}
         <ListItemButton
-          selected={isActive("/admin/dashboard")}
-          onClick={() => handleNavigation("/admin/dashboard")}
+          selected={isActive(WEB_END_POINTS.adminDashboard)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminDashboard)}
           sx={navigationStyles}
         >
           <ListItemIcon
             sx={{
               minWidth: 40,
-              color: isActive("/admin/dashboard") ? "#6d3b24" : "inherit",
+              color: isActive(WEB_END_POINTS.adminDashboard)
+                ? "#6d3b24"
+                : "inherit",
             }}
           >
             <DashboardIcon />
@@ -121,14 +124,14 @@ const AdminLayout: React.FC = () => {
           <ListItemText primary="Dashboard" />
         </ListItemButton>
         <ListItemButton
-          selected={isActive("/")}
-          onClick={() => handleNavigation("/")}
+          selected={isActive(WEB_END_POINTS.home)}
+          onClick={() => handleNavigation(WEB_END_POINTS.home)}
           sx={navigationStyles}
         >
           <ListItemIcon
             sx={{
               minWidth: 40,
-              color: isActive("/") ? "#6d3b24" : "inherit",
+              color: isActive(WEB_END_POINTS.home) ? "#6d3b24" : "inherit",
             }}
           >
             <HomeIcon />
@@ -139,32 +142,36 @@ const AdminLayout: React.FC = () => {
 
         {/* Bookings */}
         <ListItemButton
-          selected={isActive("/admin/bookings")}
-          onClick={() => handleNavigation("/admin/bookings")}
+          selected={isActive(WEB_END_POINTS.adminBookings)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminBookings)}
           sx={navigationStyles}
         >
           <ListItemIcon
             sx={{
               minWidth: 40,
-              color: isActive("/admin/bookings") ? "#6d3b24" : "inherit",
+              color: isActive(WEB_END_POINTS.adminBookings)
+                ? "#6d3b24"
+                : "inherit",
             }}
           >
             <EventIcon />
           </ListItemIcon>
 
-          <ListItemText primary="Bookings" />
+          <ListItemText primary="Mahal Bookings" />
         </ListItemButton>
 
         {/* Customers */}
         <ListItemButton
-          selected={isActive("/admin/customers")}
-          onClick={() => handleNavigation("/admin/customers")}
+          selected={isActive(WEB_END_POINTS.adminCustomers)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminCustomers)}
           sx={navigationStyles}
         >
           <ListItemIcon
             sx={{
               minWidth: 40,
-              color: isActive("/admin/customers") ? "#6d3b24" : "inherit",
+              color: isActive(WEB_END_POINTS.adminCustomers)
+                ? "#6d3b24"
+                : "inherit",
             }}
           >
             <PeopleIcon />
@@ -175,14 +182,16 @@ const AdminLayout: React.FC = () => {
 
         {/* Mail History */}
         <ListItemButton
-          selected={isActive("/admin/mail-history")}
-          onClick={() => handleNavigation("/admin/mail-history")}
+          selected={isActive(WEB_END_POINTS.adminMailHistory)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminMailHistory)}
           sx={navigationStyles}
         >
           <ListItemIcon
             sx={{
               minWidth: 40,
-              color: isActive("/admin/mail-history") ? "#6d3b24" : "inherit",
+              color: isActive(WEB_END_POINTS.adminMailHistory)
+                ? "#6d3b24"
+                : "inherit",
             }}
           >
             <EmailIcon />

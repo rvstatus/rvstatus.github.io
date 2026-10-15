@@ -20,12 +20,12 @@ SET FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS `t_admin`;
 CREATE TABLE `t_admin` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(100) NOT NULL,
+  `name` varchar(150) NOT NULL,
   `email` varchar(150) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `created_by` varchar(100) NOT NULL,
+  `created_by` varchar(150) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_by` varchar(100) DEFAULT '',
+  `updated_by` varchar(150) DEFAULT '',
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted_flg` int(2) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
@@ -49,9 +49,9 @@ CREATE TABLE `t_booking` (
   `booking_status` int(5) NOT NULL DEFAULT 0,
   `approve_by` varchar(50) DEFAULT NULL,
   `approve_at` timestamp NULL DEFAULT NULL,
-  `created_by` varchar(50) NOT NULL,
+  `created_by` varchar(150) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_by` varchar(50) DEFAULT NULL,
+  `updated_by` varchar(150) DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted_flg` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
@@ -71,9 +71,9 @@ CREATE TABLE `t_customer` (
   `customer_name` varchar(150) NOT NULL,
   `mobile` varchar(20) NOT NULL,
   `email` varchar(150) NOT NULL DEFAULT '',
-  `created_by` varchar(50) NOT NULL,
+  `created_by` varchar(150) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_by` varchar(50) DEFAULT NULL,
+  `updated_by` varchar(150) DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted_flg` int(2) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
@@ -91,9 +91,9 @@ CREATE TABLE `t_customer_message` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `customer_id` varchar(150) NOT NULL,
   `message` text NOT NULL,
-  `created_by` varchar(50) NOT NULL,
+  `created_by` varchar(150) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_by` varchar(50) DEFAULT NULL,
+  `updated_by` varchar(150) DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `deleted_flg` int(2) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)

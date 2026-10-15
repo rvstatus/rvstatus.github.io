@@ -27,6 +27,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import UndoIcon from "@mui/icons-material/Undo";
 import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
 import EmailIcon from "@mui/icons-material/Email";
+import { API_END_POINTS } from "../../config/appURLConfig";
 
 interface Booking {
   id: number;
@@ -74,7 +75,7 @@ const AdminBookings: React.FC = () => {
       severity,
     });
   };
-
+  const adminBookings = API_END_POINTS.adminBookings;
   // Get all bookings from the API.
   const fetchBookings = async (showRefreshLoader = false) => {
     try {
@@ -86,7 +87,7 @@ const AdminBookings: React.FC = () => {
       }
 
       // Send a request to get all bookings.
-      const response = await fetch("http://localhost:5000/admin/bookings");
+      const response = await fetch(adminBookings);
 
       // Read the response data.
       const result = await response.json();
@@ -129,18 +130,15 @@ const AdminBookings: React.FC = () => {
       setActionLoading(bookingId);
 
       // Send the booking status update request.
-      const response = await fetch(
-        `http://localhost:5000/admin/bookings/${bookingId}/${action}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            admin_name: admin?.name || "admin",
-          }),
+      const response = await fetch(`${adminBookings}/${bookingId}/${action}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({
+          admin_name: admin?.name || "admin",
+        }),
+      });
 
       // Read the response data.
       const result = await response.json();
@@ -242,15 +240,12 @@ const AdminBookings: React.FC = () => {
       setEmailLoading(bookingId);
 
       // Send the email request to the API.
-      const response = await fetch(
-        `http://localhost:5000/admin/bookings/${bookingId}/send-email`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+      const response = await fetch(`${adminBookings}/${bookingId}/send-email`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+      });
 
       // Read the response data.
       const result = await response.json();
@@ -322,7 +317,7 @@ const AdminBookings: React.FC = () => {
               color: "#333",
             }}
           >
-            Bookings
+            Mahal Bookings
           </Typography>
 
           <Typography
