@@ -15,6 +15,7 @@ import {
 } from "@mui/material";
 import type { ChipProps } from "@mui/material/Chip";
 import { API_END_POINTS } from "../../config/appURLConfig";
+import RoomBookingModal from "./RoomBookingModal";
 
 export interface Room {
   id: number;
@@ -54,6 +55,20 @@ const Rooms: React.FC<RoomsProps> = ({ onBookRoom }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+
+  const handleBookRoom = (room: Room) => {
+    if (Number(room.availability_status) !== 1) return;
+
+    setSelectedRoom(room);
+    setBookingOpen(true);
+  };
+
+  const handleCloseBooking = () => {
+    setBookingOpen(false);
+    setSelectedRoom(null);
+  };
   const fetchRooms = useCallback(async () => {
     try {
       setLoading(true);
@@ -440,7 +455,7 @@ const Rooms: React.FC<RoomsProps> = ({ onBookRoom }) => {
                       fullWidth
                       variant="contained"
                       disabled={!isAvailable}
-                      onClick={() => onBookRoom(room)}
+                      onClick={() => handleBookRoom(room)}
                       sx={{
                         backgroundColor: "#6d3b24",
                         color: "#fff",
@@ -465,6 +480,12 @@ const Rooms: React.FC<RoomsProps> = ({ onBookRoom }) => {
           })}
         </Box>
       )}
+      <RoomBookingModal
+        open={bookingOpen}
+        room={selectedRoom}
+        onClose={handleCloseBooking}
+        onSuccess={() => void fetchRooms()}
+      />
     </Box>
   );
 };

@@ -126,7 +126,10 @@ const AdminDashboard: React.FC = () => {
     <Box>
       {/* Welcome Section */}
       <Box sx={{ mb: 3 }}>
-        <Typography
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "#6d3b24" }}>
+          Mahal Booking Dashboard
+        </Typography>
+        {/* <Typography
           variant="h5"
           sx={{
             fontWeight: 700,
@@ -134,7 +137,7 @@ const AdminDashboard: React.FC = () => {
           }}
         >
           Welcome back, Admin
-        </Typography>
+        </Typography> */}
 
         <Typography
           variant="body2"

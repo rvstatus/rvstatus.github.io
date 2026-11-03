@@ -10,6 +10,8 @@ export const API_END_POINTS = {
   rooms: `${API_URL}/rooms`,
   //mahal booking
   bookings: `${API_URL}/bookings`,
+  //room booking
+  roomBookings: `${API_URL}/room-bookings`,
 
   // admin side
   // customers get
@@ -18,11 +20,13 @@ export const API_END_POINTS = {
   // admin login
   adminLogin: `${API_URL}/admin/login`,
   // dashboard get
-  adminDashboard: `${API_HOST}/admin/dashboard`,
+  adminDashboard: `${API_URL}/admin/dashboard`,
   // bookings get
-  adminBookings: `${API_HOST}/admin/bookings`,
+  adminBookings: `${API_URL}/admin/bookings`,
   // mail-history get
-  adminMailHistory: `${API_HOST}/admin/mail-history`,
+  adminMailHistory: `${API_URL}/admin/mail-history`,
+  //room booking dashboard get
+  adminRoomDashboard: `${API_URL}/admin/room-bookings/dashboard`,
 } as const;
 
 // frontend WEB route configuration
@@ -35,4 +39,5 @@ export const WEB_END_POINTS = {
   adminBookings: "/admin/bookings",
   adminMailHistory: "/admin/mail-history",
   adminCustomers: "/admin/customers",
+  adminRoomDashboard: "/admin/room-bookings/dashboard",
 } as const;

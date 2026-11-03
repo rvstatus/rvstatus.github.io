@@ -19,6 +19,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import EmailIcon from "@mui/icons-material/Email";
 import HomeIcon from "@mui/icons-material/Home";
+import HotelIcon from "@mui/icons-material/Hotel";
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { notifyAdminAuthChanged } from "../../../App";
@@ -104,25 +105,7 @@ const AdminLayout: React.FC = () => {
 
       {/* Navigation */}
       <List sx={{ px: 1, mt: 1 }}>
-        {/* Dashboard */}
-        <ListItemButton
-          selected={isActive(WEB_END_POINTS.adminDashboard)}
-          onClick={() => handleNavigation(WEB_END_POINTS.adminDashboard)}
-          sx={navigationStyles}
-        >
-          <ListItemIcon
-            sx={{
-              minWidth: 40,
-              color: isActive(WEB_END_POINTS.adminDashboard)
-                ? "#6d3b24"
-                : "inherit",
-            }}
-          >
-            <DashboardIcon />
-          </ListItemIcon>
-
-          <ListItemText primary="Dashboard" />
-        </ListItemButton>
+        {/* Home */}
         <ListItemButton
           selected={isActive(WEB_END_POINTS.home)}
           onClick={() => handleNavigation(WEB_END_POINTS.home)}
@@ -139,8 +122,45 @@ const AdminLayout: React.FC = () => {
 
           <ListItemText primary="Home" />
         </ListItemButton>
+        {/* Mahal Dashboard */}
+        <ListItemButton
+          selected={isActive(WEB_END_POINTS.adminDashboard)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminDashboard)}
+          sx={navigationStyles}
+        >
+          <ListItemIcon
+            sx={{
+              minWidth: 40,
+              color: isActive(WEB_END_POINTS.adminDashboard)
+                ? "#6d3b24"
+                : "inherit",
+            }}
+          >
+            <DashboardIcon />
+          </ListItemIcon>
 
-        {/* Bookings */}
+          <ListItemText primary="Mahal Dashboard" />
+        </ListItemButton>
+        <ListItemButton
+          selected={isActive(WEB_END_POINTS.adminRoomDashboard)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminRoomDashboard)}
+          sx={navigationStyles}
+        >
+          <ListItemIcon
+            sx={{
+              minWidth: 40,
+              color: isActive(WEB_END_POINTS.adminRoomDashboard)
+                ? "#6d3b24"
+                : "inherit",
+            }}
+          >
+            <HotelIcon />
+          </ListItemIcon>
+
+          <ListItemText primary="Room Dashboard" />
+        </ListItemButton>
+
+        {/* Mahal Bookings */}
         <ListItemButton
           selected={isActive(WEB_END_POINTS.adminBookings)}
           onClick={() => handleNavigation(WEB_END_POINTS.adminBookings)}
