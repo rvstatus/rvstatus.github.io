@@ -279,7 +279,7 @@ const RoomBookingDashboard: React.FC = () => {
       <Card elevation={0} sx={{ border: "1px solid #e5e5e5", borderRadius: 3 }}>
         <CardContent>
           <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
-            Recent Room Reservations
+            Recent Room Bookings
           </Typography>
 
           {loading ? (

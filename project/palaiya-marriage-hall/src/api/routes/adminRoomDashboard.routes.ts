@@ -60,7 +60,7 @@ router.get("/", async (_req: Request, res: Response) => {
         orderBy: {
           created_at: "desc",
         },
-        take: 10,
+        take: 5,
         select: {
           id: true,
           booking_reference: true,

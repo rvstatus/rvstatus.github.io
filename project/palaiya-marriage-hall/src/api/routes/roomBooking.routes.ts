@@ -13,6 +13,7 @@ interface RoomBookingRequest {
   check_out: string;
   guest_count: number;
   special_requests?: string;
+  price_unit: number;
 }
 
 // Based on your SQL schema:
@@ -69,9 +70,15 @@ router.post("/", async (req: Request, res: Response) => {
     typeof body.special_requests === "string"
       ? body.special_requests.trim()
       : "";
-
+  const priceUnit = Number(body.price_unit);
   // 1. Validate required fields.
-
+  if (![1, 2, 3].includes(priceUnit)) {
+    return res.status(400).json({
+      success: false,
+      code: "INVALID_PRICE_UNIT",
+      message: "Please select a valid pricing type.",
+    });
+  }
   if (
     !Number.isSafeInteger(roomId) ||
     roomId <= 0 ||
@@ -85,7 +92,8 @@ router.post("/", async (req: Request, res: Response) => {
     !body.check_out.trim() ||
     body.guest_count === undefined ||
     body.guest_count === null ||
-    String(body.guest_count).trim() === ""
+    String(body.guest_count).trim() === "" ||
+    ![1, 2, 3].includes(priceUnit)
   ) {
     return res.status(400).json({
       success: false,
@@ -110,7 +118,7 @@ router.post("/", async (req: Request, res: Response) => {
 
   // 3. Validate email.
 
-  if (email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({
       success: false,
       code: "INVALID_EMAIL",
@@ -282,45 +290,168 @@ router.post("/", async (req: Request, res: Response) => {
           };
         }
 
-        // -----------------------------------------
-        // 13. Validate room pricing.
-        // Do this before creating or updating a customer.
-        // -----------------------------------------
+        // =========================================
+        // 13. VALIDATE ROOM PRICING
+        // =========================================
 
-        const price = Number(room.price);
-        const priceUnitName = room.price_unit.trim().toLowerCase();
-        const priceUnitId = PRICE_UNIT_IDS[priceUnitName];
+        const roomAmount = Number(room.price);
+        const selectedPriceUnit = Number(body.price_unit);
 
-        if (
-          !Number.isFinite(price) ||
-          price < 0 ||
-          !Number.isInteger(priceUnitId)
-        ) {
-          throw new Error(
-            "Invalid room pricing configuration. Check price and price_unit.",
-          );
-        }
-
-        const durationMs = checkOut.getTime() - checkIn.getTime();
-
-        let billableUnits: number;
-
-        if (priceUnitName === "hour") {
-          billableUnits = Math.ceil(durationMs / (60 * 60 * 1000));
-        } else {
-          billableUnits = Math.ceil(durationMs / (24 * 60 * 60 * 1000));
-        }
-
-        if (!Number.isSafeInteger(billableUnits) || billableUnits < 1) {
+        if (!Number.isFinite(roomAmount) || roomAmount <= 0) {
           return {
             success: false as const,
             httpStatus: 400,
-            code: "INVALID_DURATION",
-            message: "The booking duration is invalid.",
+            code: "INVALID_ROOM_PRICE",
+            message: "The selected room has an invalid price.",
           };
         }
 
-        const totalAmount = Number((price * billableUnits).toFixed(2));
+        if (![1, 2, 3].includes(selectedPriceUnit)) {
+          return {
+            success: false as const,
+            httpStatus: 400,
+            code: "INVALID_PRICE_UNIT",
+            message: "Please select a valid pricing type.",
+          };
+        }
+
+        // =========================================
+        // 14. CALCULATE BOOKING DURATION
+        // =========================================
+
+        const durationMs = checkOut.getTime() - checkIn.getTime();
+        const durationHours = durationMs / (60 * 60 * 1000);
+
+        let billableUnits = 0;
+        let pricePerUnit = 0;
+        let roomCharge = 0;
+        let maintenanceAmount = 0;
+        let totalAmount = 0;
+        let pricingFormula = "";
+
+        // =========================================
+        // 15. PER DAY
+        // Price = 100% of original room amount
+        // Maintenance = 0%
+        // =========================================
+
+        if (selectedPriceUnit === 1) {
+          if (durationMs % (24 * 60 * 60 * 1000) !== 0) {
+            return {
+              success: false as const,
+              httpStatus: 400,
+              code: "INVALID_DURATION",
+              message: "Per Day booking requires complete 24-hour periods.",
+            };
+          }
+
+          billableUnits = durationHours / 24;
+
+          pricePerUnit = roomAmount;
+
+          roomCharge = pricePerUnit * billableUnits;
+
+          maintenanceAmount = 0;
+
+          pricingFormula =
+            `Per Day: Original Room Amount (${roomAmount}) × ${billableUnits} days. ` +
+            `Maintenance: 0%. Room Charge: ${roomCharge}. ` +
+            `Total = Room Charge + Maintenance.`;
+        }
+
+        // =========================================
+        // 16. PER NIGHT
+        // Price = 75% of original room amount
+        // Maintenance = 25% of room charge
+        // =========================================
+        else if (selectedPriceUnit === 2) {
+          if (durationHours !== 12) {
+            return {
+              success: false as const,
+              httpStatus: 400,
+              code: "INVALID_DURATION",
+              message: "Per Night booking requires exactly 12 hours.",
+            };
+          }
+
+          billableUnits = 1;
+
+          pricePerUnit = roomAmount * 0.75;
+
+          roomCharge = pricePerUnit * billableUnits;
+
+          maintenanceAmount = roomCharge * 0.25;
+
+          pricingFormula =
+            `Per Night: Original Room Amount (${roomAmount}) × 75% = ${pricePerUnit}. ` +
+            `Maintenance: ${roomCharge} × 25% = ${maintenanceAmount}. ` +
+            `Total = ${roomCharge} + ${maintenanceAmount}.`;
+        }
+
+        // =========================================
+        // 17. PER HOUR
+        // Price = rounded hourly rate
+        // Maintenance = 75% of room charge
+        // =========================================
+        else if (selectedPriceUnit === 3) {
+          if (!Number.isInteger(durationHours) || durationHours < 1) {
+            return {
+              success: false as const,
+              httpStatus: 400,
+              code: "INVALID_DURATION",
+              message: "Per Hour booking requires complete hours only.",
+            };
+          }
+
+          billableUnits = durationHours;
+
+          pricePerUnit = Math.ceil(roomAmount / 24 / 100) * 100;
+
+          roomCharge = pricePerUnit * billableUnits;
+
+          maintenanceAmount = roomCharge * 0.75;
+
+          pricingFormula =
+            `Per Hour: Original Room Amount (${roomAmount}) / 24 = ${roomAmount / 24}. ` +
+            `Hourly Rate rounded up to nearest 100 = ${pricePerUnit}. ` +
+            `Room Charge: ${pricePerUnit} × ${billableUnits} hours = ${roomCharge}. ` +
+            `Maintenance: ${roomCharge} × 75% = ${maintenanceAmount}. ` +
+            `Total = ${roomCharge} + ${maintenanceAmount}.`;
+        }
+
+        // =========================================
+        // 18. ROUND ALL AMOUNTS
+        // =========================================
+
+        const roundAmount = (amount: number) => Number(amount.toFixed(2));
+
+        pricePerUnit = roundAmount(pricePerUnit);
+        roomCharge = roundAmount(roomCharge);
+        maintenanceAmount = roundAmount(maintenanceAmount);
+
+        totalAmount = roundAmount(roomCharge + maintenanceAmount);
+
+        if (
+          !Number.isFinite(pricePerUnit) ||
+          !Number.isFinite(roomCharge) ||
+          !Number.isFinite(maintenanceAmount) ||
+          !Number.isFinite(totalAmount) ||
+          totalAmount <= 0
+        ) {
+          return {
+            success: false as const,
+            httpStatus: 400,
+            code: "INVALID_BOOKING_AMOUNT",
+            message: "Unable to calculate the booking amount.",
+          };
+        }
+
+        // Store a readable calculation record.
+        pricingFormula +=
+          ` Billable Units: ${billableUnits}. ` +
+          `Final Room Charge: ${roomCharge}. ` +
+          `Final Maintenance: ${maintenanceAmount}. ` +
+          `Final Total: ${totalAmount}.`;
 
         // =========================================
         // 14. FIND EXISTING CUSTOMER
@@ -337,6 +468,7 @@ router.post("/", async (req: Request, res: Response) => {
           where: {
             mobile: phone,
             email,
+            deleted_flg: 0,
           },
         });
 
@@ -404,18 +536,28 @@ router.post("/", async (req: Request, res: Response) => {
 
             room_id: room.id,
             room_code: room.room_code,
-
             customer_id: customer.customer_id,
 
             check_in: checkIn,
             check_out: checkOut,
             guest_count: guestCount,
 
-            price_per_unit: price,
-            price_unit: priceUnitId,
+            // original room price from m_rooms
+            room_amount: roomAmount,
+            // 1 = Day, 2 = Night, 3 = Hour
+            price_unit: selectedPriceUnit,
+            // actual calculated unit rate
+            price_per_unit: pricePerUnit,
+            // number of days, nights, or hours
+            billable_units: billableUnits,
+            // maintenance charge
+            maintenance_amount: maintenanceAmount,
+            // text explanation of the calculation
+            pricing_formula: pricingFormula,
 
             special_discount: 0,
             tax_amount: 0,
+            // (pricePerUnit * billableUnits) + maintenanceAmount
             total_amount: totalAmount,
 
             currency_id: 1,
