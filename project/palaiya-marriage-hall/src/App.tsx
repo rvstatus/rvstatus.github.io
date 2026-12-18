@@ -10,6 +10,7 @@ import MailHistory from "./pages/admin/MailHistory";
 import Customers from "./pages/admin/Customers";
 import { WEB_END_POINTS } from "./config/appURLConfig";
 import RoomBookingDashboard from "./pages/admin/RoomBookingDashboard";
+import AdminRoomBookings from "./pages/admin/AdminRoomBookings";
 
 // admin-auth-changed used for the home screen
 export const ADMIN_AUTH_EVENT = "admin-auth-changed";
@@ -78,6 +79,10 @@ const AppRoutes: React.FC = () => {
         <Route
           path={WEB_END_POINTS.adminRoomDashboard}
           element={<RoomBookingDashboard />}
+        />
+        <Route
+          path={WEB_END_POINTS.adminRoomBookings}
+          element={<AdminRoomBookings />}
         />
         <Route path={WEB_END_POINTS.admin} element={<AdminLayout />} />
       </Route>

@@ -27,6 +27,8 @@ export const API_END_POINTS = {
   adminMailHistory: `${API_URL}/admin/mail-history`,
   //room booking dashboard get
   adminRoomDashboard: `${API_URL}/admin/room-bookings/dashboard`,
+  // bookings get
+  adminRoomBookings: `${API_URL}/admin/room/bookings`,
 } as const;
 
 // frontend WEB route configuration
@@ -40,4 +42,5 @@ export const WEB_END_POINTS = {
   adminMailHistory: "/admin/mail-history",
   adminCustomers: "/admin/customers",
   adminRoomDashboard: "/admin/room-bookings/dashboard",
+  adminRoomBookings: "/admin/room-bookings",
 } as const;

@@ -20,6 +20,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import EmailIcon from "@mui/icons-material/Email";
 import HomeIcon from "@mui/icons-material/Home";
 import HotelIcon from "@mui/icons-material/Hotel";
+import MeetingRoomIcon from "@mui/icons-material/MeetingRoom";
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { notifyAdminAuthChanged } from "../../../App";
@@ -179,7 +180,25 @@ const AdminLayout: React.FC = () => {
 
           <ListItemText primary="Mahal Bookings" />
         </ListItemButton>
+        {/* Room Bookings */}
+        <ListItemButton
+          selected={isActive(WEB_END_POINTS.adminRoomBookings)}
+          onClick={() => handleNavigation(WEB_END_POINTS.adminRoomBookings)}
+          sx={navigationStyles}
+        >
+          <ListItemIcon
+            sx={{
+              minWidth: 40,
+              color: isActive(WEB_END_POINTS.adminRoomBookings)
+                ? "#6d3b24"
+                : "inherit",
+            }}
+          >
+            <MeetingRoomIcon />
+          </ListItemIcon>
 
+          <ListItemText primary="Room Bookings" />
+        </ListItemButton>
         {/* Customers */}
         <ListItemButton
           selected={isActive(WEB_END_POINTS.adminCustomers)}

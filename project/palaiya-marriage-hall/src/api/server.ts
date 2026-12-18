@@ -10,6 +10,7 @@ import mailHistoryRoutes from "./routes/mailHistory.routes";
 import roomRoutes from "./routes/roomRoutes";
 import roomBookingRoutes from "./routes/roomBooking.routes";
 import adminRoomDashboardRoutes from "./routes/adminRoomDashboard.routes";
+import adminRoomBookingRoutes from "./routes/adminRoomBooking.routes";
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use("/api/admin/mail-history", mailHistoryRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/room-bookings", roomBookingRoutes);
 app.use("/api/admin/room-bookings/dashboard", adminRoomDashboardRoutes);
+app.use("/api/admin/room/bookings", adminRoomBookingRoutes);
 
 const PORT = process.env.PORT || 5000;
 const serverStartTime = new Date();
