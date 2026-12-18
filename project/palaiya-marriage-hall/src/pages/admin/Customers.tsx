@@ -24,6 +24,7 @@ import RefreshIcon from "@mui/icons-material/Refresh";
 import PeopleIcon from "@mui/icons-material/People";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
+import { API_END_POINTS } from "../../config/appURLConfig";
 
 interface Customer {
   id: number;
@@ -33,8 +34,6 @@ interface Customer {
   email: string;
   created_at: string;
 }
-
-const API_URL = "http://localhost:5000/api/customers";
 
 const Customers: React.FC = () => {
   const [customers, setCustomers] = React.useState<Customer[]>([]);
@@ -56,7 +55,7 @@ const Customers: React.FC = () => {
         setLoading(true);
       }
 
-      const response = await fetch(API_URL);
+      const response = await fetch(API_END_POINTS.customers);
       const result = await response.json();
 
       if (!response.ok || !result.success) {

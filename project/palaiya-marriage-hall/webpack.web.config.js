@@ -1,5 +1,10 @@
 const path = require("path");
+const webpack = require("webpack");
+const dotenv = require("dotenv");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+
+// Load environment variables from the project-root .env file.
+const env = dotenv.config().parsed || {};
 
 module.exports = {
   mode: "development",
@@ -30,6 +35,16 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: "./public/index.html",
+    }),
+
+    // Make frontend environment variables available in the browser.
+    new webpack.DefinePlugin({
+      "process.env.REACT_APP_HOST": JSON.stringify(
+        env.REACT_APP_HOST || "http://localhost:5000",
+      ),
+      "process.env.REACT_APP_API_PREFIX": JSON.stringify(
+        env.REACT_APP_API_PREFIX || "/api",
+      ),
     }),
   ],
 

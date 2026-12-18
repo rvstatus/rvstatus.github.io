@@ -8,6 +8,9 @@ import AdminBookings from "./pages/admin/AdminBookings";
 import AdminLayout from "./pages/components/admin/AdminLayout";
 import MailHistory from "./pages/admin/MailHistory";
 import Customers from "./pages/admin/Customers";
+import { WEB_END_POINTS } from "./config/appURLConfig";
+import RoomBookingDashboard from "./pages/admin/RoomBookingDashboard";
+import AdminRoomBookings from "./pages/admin/AdminRoomBookings";
 
 // admin-auth-changed used for the home screen
 export const ADMIN_AUTH_EVENT = "admin-auth-changed";
@@ -42,29 +45,49 @@ const AppRoutes: React.FC = () => {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path={WEB_END_POINTS.home} element={<Home />} />
 
-      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path={WEB_END_POINTS.adminLogin} element={<AdminLogin />} />
 
       <Route
-        path="/admin"
+        path={WEB_END_POINTS.admin}
         element={
           isAdminLoggedIn ? (
             <AdminLayout />
           ) : (
-            <Navigate to="/admin/login" replace />
+            <Navigate to={WEB_END_POINTS.adminLogin} replace />
           )
         }
       >
-        <Route index element={<Navigate to="/admin/dashboard" replace />} />
-        <Route path="dashboard" element={<AdminDashboard />} />
-        <Route path="bookings" element={<AdminBookings />} />
-        <Route path="mail-history" element={<MailHistory />} />
-        <Route path="customers" element={<Customers />} />
-        <Route path="/admin" element={<AdminLayout />} />
+        <Route
+          index
+          element={<Navigate to={WEB_END_POINTS.adminDashboard} replace />}
+        />
+        <Route
+          path={WEB_END_POINTS.adminDashboard}
+          element={<AdminDashboard />}
+        />
+        <Route
+          path={WEB_END_POINTS.adminBookings}
+          element={<AdminBookings />}
+        />
+        <Route
+          path={WEB_END_POINTS.adminMailHistory}
+          element={<MailHistory />}
+        />
+        <Route path={WEB_END_POINTS.adminCustomers} element={<Customers />} />
+        <Route
+          path={WEB_END_POINTS.adminRoomDashboard}
+          element={<RoomBookingDashboard />}
+        />
+        <Route
+          path={WEB_END_POINTS.adminRoomBookings}
+          element={<AdminRoomBookings />}
+        />
+        <Route path={WEB_END_POINTS.admin} element={<AdminLayout />} />
       </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to={WEB_END_POINTS.home} replace />} />
     </Routes>
   );
 };

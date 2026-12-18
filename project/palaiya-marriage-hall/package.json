@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "install:all": "yarn install",
-    "prisma:generate": "prisma generate",
     "prisma:pull": "prisma db pull",
+    "prisma:generate": "prisma generate",
     "dev": "concurrently \"yarn dev:web\" \"yarn dev:api\"",
     "dev:web": "webpack serve --config webpack.web.config.js --mode development",
     "dev:api": "tsx src/api/server.ts",

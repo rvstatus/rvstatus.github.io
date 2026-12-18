@@ -9,9 +9,6 @@ import {
   Card,
   CardMedia,
   CardContent,
-  CardActions,
-  Tabs,
-  Tab,
   IconButton,
   Drawer,
   List,
@@ -20,7 +17,6 @@ import {
   ListItemText,
   Divider,
   TextField,
-  MenuItem,
   Modal,
   Alert,
   Paper,
@@ -43,16 +39,8 @@ import StarRateIcon from "@mui/icons-material/StarRate";
 import BookingForm from "./components/BookingForm";
 import { ADMIN_AUTH_EVENT, isAdminAuthenticated } from "../App";
 import { useNavigate } from "react-router-dom";
-
-interface Room {
-  id: number;
-  name: string;
-  type: "ac" | "non-ac";
-  price: string;
-  capacity: string;
-  image: string;
-  features: string[];
-}
+import Rooms, { Room } from "./components/Rooms";
+import { API_END_POINTS, WEB_END_POINTS } from "../config/appURLConfig";
 
 interface GalleryItem {
   id: number;
@@ -63,7 +51,6 @@ interface GalleryItem {
 
 const Home: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [roomTab, setRoomTab] = useState(0);
   const [galleryFilter, setGalleryFilter] = useState<string>("All");
   const [modalOpen, setModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -274,7 +261,7 @@ const Home: React.FC = () => {
       // 3. Send request to backend
       // ---------------------------------------
 
-      const response = await fetch("http://localhost:5000/api/bookings", {
+      const response = await fetch(API_END_POINTS.bookings, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -442,124 +429,6 @@ const Home: React.FC = () => {
     );
   };
 
-  const roomsData: Room[] = [
-    {
-      id: 1,
-      name: "Royal AC Suite 101",
-      type: "ac",
-      price: "₹2,500 / day",
-      capacity: "3 Guests",
-      image: "images/rooms/ac/room-ac-101.jpg",
-      features: ["King Size Bed", "Attached Bathroom", "Smart TV", "Intercom"],
-    },
-    {
-      id: 2,
-      name: "Deluxe AC Room 102",
-      type: "ac",
-      price: "₹2,200 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/ac/room-ac-102.jpg",
-      features: [
-        "Queen Size Bed",
-        "AC & Air Circulator",
-        "Wardrobe",
-        "Hot Water",
-      ],
-    },
-    {
-      id: 3,
-      name: "Premium AC Room 103",
-      type: "ac",
-      price: "₹2,200 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/ac/room-ac-103.jpg",
-      features: ["Attached Modern Bath", "AC", "Free Wi-Fi", "Room Service"],
-    },
-    {
-      id: 4,
-      name: "Executive AC Room 104",
-      type: "ac",
-      price: "₹2,000 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/ac/room-ac-104.jpg",
-      features: ["Comfortable Bedding", "AC", "Power Backup", "Table & Chair"],
-    },
-    {
-      id: 5,
-      name: "Comfort AC Room 105",
-      type: "ac",
-      price: "₹2,000 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/ac/room-ac-105.jpg",
-      features: [
-        "Air Conditioned",
-        "Clean Linens",
-        "Sanitized Daily",
-        "Intercom",
-      ],
-    },
-    {
-      id: 6,
-      name: "Standard Non-AC Room 201",
-      type: "non-ac",
-      price: "₹1,200 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/non-ac/room-non-ac-201.jpg",
-      features: ["Spacious Ventilation", "Attached Bathroom", "Table", "Fan"],
-    },
-    {
-      id: 7,
-      name: "Standard Non-AC Room 202",
-      type: "non-ac",
-      price: "₹1,200 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/non-ac/room-non-ac-202.jpg",
-      features: ["Twin Beds", "Natural Lighting", "Wardrobe", "Clean Washroom"],
-    },
-    {
-      id: 8,
-      name: "Economy Non-AC Room 203",
-      type: "non-ac",
-      price: "₹1,000 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/non-ac/room-non-ac-203.jpg",
-      features: [
-        "Comfortable Beds",
-        "Ceiling Fan",
-        "Daily Housekeeping",
-        "Power Backup",
-      ],
-    },
-    {
-      id: 9,
-      name: "Economy Non-AC Room 204",
-      type: "non-ac",
-      price: "₹1,000 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/non-ac/room-non-ac-204.jpg",
-      features: [
-        "Peaceful Ambiance",
-        "Attached Bathroom",
-        "Writing Desk",
-        "Chairs",
-      ],
-    },
-    {
-      id: 10,
-      name: "Budget Non-AC Room 205",
-      type: "non-ac",
-      price: "₹900 / day",
-      capacity: "2 Guests",
-      image: "images/rooms/non-ac/room-non-ac-205.jpg",
-      features: [
-        "Clean & Tidy",
-        "Essential Furnishing",
-        "Secure Lock",
-        "Good Ventilation",
-      ],
-    },
-  ];
-
   const galleryData: GalleryItem[] = [
     {
       id: 1,
@@ -697,7 +566,7 @@ const Home: React.FC = () => {
               {isAdminLoggedIn && (
                 <Button
                   color="inherit"
-                  onClick={() => navigate("/admin/dashboard")}
+                  onClick={() => navigate(WEB_END_POINTS.adminDashboard)}
                   sx={{ fontWeight: 600 }}
                 >
                   Admin
@@ -777,7 +646,7 @@ const Home: React.FC = () => {
                 <ListItemButton
                   onClick={() => {
                     handleDrawerToggle();
-                    navigate("/admin/dashboard");
+                    navigate(WEB_END_POINTS.adminDashboard);
                   }}
                 >
                   <ListItemText primary="Admin" />
@@ -1132,134 +1001,16 @@ const Home: React.FC = () => {
         </Container>
       </Box>
 
-      {/* ACCOMMODATION: 5 AC & 5 NON-AC ROOMS */}
-      <Container maxWidth="lg" sx={{ py: 10 }} id="rooms">
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Typography
-            variant="overline"
-            sx={{ color: "#d4af37", fontWeight: 700, letterSpacing: 2 }}
-          >
-            COMFORTABLE STAY
-          </Typography>
-          <Typography
-            variant="h4"
-            sx={{ fontWeight: 800, color: "#6d3b24", fontFamily: "serif" }}
-          >
-            Our Guest Rooms (5 AC & 5 Non-AC)
-          </Typography>
-          <Typography variant="body1" sx={{ color: "#666", mt: 1 }}>
-            Rest and relax in our well-furnished, clean, and secure
-            accommodation rooms.
-          </Typography>
-        </Box>
-
-        <Box sx={{ display: "flex", justifyContent: "center", mb: 6 }}>
-          <Tabs
-            value={roomTab}
-            onChange={(e, newVal) => setRoomTab(newVal)}
-            textColor="primary"
-            indicatorColor="primary"
-            sx={{
-              "& .MuiTab-root": {
-                fontWeight: 700,
-                fontSize: "1rem",
-                color: "#6d3b24",
-              },
-              "& .Mui-selected": { color: "#d4af37 !important" },
-            }}
-          >
-            <Tab label="Luxury AC Rooms (5)" />
-            <Tab label="Standard Non-AC Rooms (5)" />
-          </Tabs>
-        </Box>
-
-        {/* Room Flex Wrap Container */}
-        <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 3,
-            justifyContent: "center",
+      {/* ROOMS - DATABASE DRIVEN */}
+      <Container maxWidth="lg">
+        <Rooms
+          onBookRoom={(room: Room) => {
+            resetBookingForm();
+            // Retain the selected room for booking integration.
+            console.log("Selected room:", room.room_name);
+            setModalOpen(true);
           }}
-        >
-          {roomsData
-            .filter((room) =>
-              roomTab === 0 ? room.type === "ac" : room.type === "non-ac",
-            )
-            .map((room) => (
-              <Box
-                key={room.id}
-                sx={{
-                  width: {
-                    xs: "100%",
-                    sm: "calc(50% - 16px)",
-                    md: "calc(33.333% - 16px)",
-                  },
-                  display: "flex",
-                }}
-              >
-                <Card
-                  sx={{
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    borderRadius: 3,
-                    boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
-                  }}
-                >
-                  <CardMedia
-                    component="img"
-                    height="200"
-                    image={room.image}
-                    alt={room.name}
-                  />
-                  <CardContent sx={{ flexGrow: 1 }}>
-                    <Typography
-                      variant="h6"
-                      sx={{ fontWeight: 700, color: "#6d3b24", mb: 1 }}
-                    >
-                      {room.name}
-                    </Typography>
-                    <Typography
-                      variant="subtitle1"
-                      sx={{ fontWeight: 700, color: "#d4af37", mb: 2 }}
-                    >
-                      {room.price}
-                    </Typography>
-                    <Box
-                      sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}
-                    >
-                      {room.features.map((feat, idx) => (
-                        <Chip
-                          key={idx}
-                          label={feat}
-                          size="small"
-                          variant="outlined"
-                          sx={{ fontSize: "0.75rem" }}
-                        />
-                      ))}
-                    </Box>
-                  </CardContent>
-                  <CardActions sx={{ p: 2, pt: 0 }}>
-                    <Button
-                      fullWidth
-                      variant="contained"
-                      onClick={() => setModalOpen(true)}
-                      sx={{
-                        backgroundColor: "#6d3b24",
-                        color: "#fff",
-                        fontWeight: 600,
-                        "&:hover": { backgroundColor: "#522b1a" },
-                        borderRadius: "20px",
-                      }}
-                    >
-                      Book Room
-                    </Button>
-                  </CardActions>
-                </Card>
-              </Box>
-            ))}
-        </Box>
+        />
       </Container>
 
       {/* FACILITIES & 20-CAR PARKING SECTION */}

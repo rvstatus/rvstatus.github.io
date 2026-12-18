@@ -33,6 +33,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
 import EmailIcon from "@mui/icons-material/Email";
 import CloseIcon from "@mui/icons-material/Close";
+import { API_END_POINTS } from "../../config/appURLConfig";
 
 interface MailRecord {
   id: number;
@@ -47,8 +48,6 @@ interface MailRecord {
   created_by: string;
   created_at: string;
 }
-
-const API_URL = "http://localhost:5000/admin/mail-history";
 
 const MailHistory: React.FC = () => {
   const [records, setRecords] = React.useState<MailRecord[]>([]);
@@ -93,7 +92,9 @@ const MailHistory: React.FC = () => {
         params.set("status", status);
       }
 
-      const response = await fetch(`${API_URL}?${params.toString()}`);
+      const response = await fetch(
+        `${API_END_POINTS.adminMailHistory}?${params.toString()}`,
+      );
       const result = await response.json();
 
       if (!response.ok || !result.success) {

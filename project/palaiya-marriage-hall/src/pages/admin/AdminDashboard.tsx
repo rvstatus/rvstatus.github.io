@@ -17,6 +17,7 @@ import EventIcon from "@mui/icons-material/Event";
 import PendingActionsIcon from "@mui/icons-material/PendingActions";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PeopleIcon from "@mui/icons-material/People";
+import { API_END_POINTS } from "../../config/appURLConfig";
 
 // Store the details of each recent booking.
 interface RecentBooking {
@@ -62,7 +63,8 @@ const AdminDashboard: React.FC = () => {
         setLoading(true);
 
         // Get dashboard data from the backend.
-        const response = await fetch("http://localhost:5000/admin/dashboard");
+
+        const response = await fetch(API_END_POINTS.adminDashboard);
 
         const result = await response.json();
 
@@ -124,7 +126,10 @@ const AdminDashboard: React.FC = () => {
     <Box>
       {/* Welcome Section */}
       <Box sx={{ mb: 3 }}>
-        <Typography
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "#6d3b24" }}>
+          Mahal Booking Dashboard
+        </Typography>
+        {/* <Typography
           variant="h5"
           sx={{
             fontWeight: 700,
@@ -132,7 +137,7 @@ const AdminDashboard: React.FC = () => {
           }}
         >
           Welcome back, Admin
-        </Typography>
+        </Typography> */}
 
         <Typography
           variant="body2"
